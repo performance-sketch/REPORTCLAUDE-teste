@@ -378,7 +378,7 @@ def buscar_meta_diario(dias=90):
             "until": hoje.strftime("%Y-%m-%d"),
         }),
         "time_increment": 1,
-        "limit": 200,
+        "limit": 500,
     })
     dados = _paginar(resp)
     por_dia = {d.get("date_start", ""): d for d in dados}
@@ -1314,8 +1314,17 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
 
   <!-- Charts row 1 -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-    <div class="card"><div style="font-weight:600;font-size:.9rem;margin-bottom:16px">Gasto & Cliques Diários</div><canvas id="chartMetaDiario" height="200"></canvas></div>
-    <div class="card"><div style="font-weight:600;font-size:.9rem;margin-bottom:16px">Bookings Dia &amp; Fulfilments Dia</div><canvas id="chartRezdyDiario" height="200"></canvas></div>
+    <div class="card"><div class="flex items-center justify-between mb-4 flex-wrap gap-2"><div style="font-weight:600;font-size:.9rem" class="meta-view-title">Gasto & Cliques Diários</div><div class="flex gap-1"><button onclick="setMetaView('dia')" class="tab-btn active meta-view-btn meta-view-btn-dia" style="padding:3px 10px;font-size:.72rem">Dia</button><button onclick="setMetaView('semana')" class="tab-btn meta-view-btn meta-view-btn-semana" style="padding:3px 10px;font-size:.72rem">Semana</button><button onclick="setMetaView('mes')" class="tab-btn meta-view-btn meta-view-btn-mes" style="padding:3px 10px;font-size:.72rem">Mês</button></div></div><canvas id="chartMetaDiario" height="200"></canvas></div>
+    <div class="card"><div class="flex items-center justify-between mb-4 flex-wrap gap-2"><div style="font-weight:600;font-size:.9rem" class="rezdy-view-title">Bookings Dia &amp; Fulfilments Dia</div><div class="flex gap-1"><button onclick="setRezdyView('dia')" class="tab-btn active rezdy-view-btn rezdy-view-btn-dia" style="padding:3px 10px;font-size:.72rem">Dia</button><button onclick="setRezdyView('semana')" class="tab-btn rezdy-view-btn rezdy-view-btn-semana" style="padding:3px 10px;font-size:.72rem">Semana</button><button onclick="setRezdyView('mes')" class="tab-btn rezdy-view-btn rezdy-view-btn-mes" style="padding:3px 10px;font-size:.72rem">Mês</button></div></div><canvas id="chartRezdyDiario" height="200"></canvas></div>
+  </div>
+
+  <!-- Investimento Meta x Bookings -->
+  <div class="card mb-4">
+    <div class="flex items-center justify-between mb-2 flex-wrap gap-2"><div style="font-weight:600;font-size:.9rem" id="inv-title">Investimento Meta × Bookings (semanal)</div><div class="flex gap-1"><button onclick="setInvView('dia')" class="tab-btn inv-view-btn inv-view-btn-dia" style="padding:3px 10px;font-size:.72rem">Dia</button><button onclick="setInvView('semana')" class="tab-btn active inv-view-btn inv-view-btn-semana" style="padding:3px 10px;font-size:.72rem">Semana</button><button onclick="setInvView('mes')" class="tab-btn inv-view-btn inv-view-btn-mes" style="padding:3px 10px;font-size:.72rem">Mês</button></div></div>
+    <div style="font-size:.75rem;color:var(--sub);margin-bottom:14px">Gasto no Meta Ads comparado com os bookings confirmados por data da reserva. "Online" = reservas feitas pelo site/checkout, as mais sensíveis ao anúncio.</div>
+    <canvas id="chartInvBookings" height="110"></canvas>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4" id="inv-stats"></div>
+    <div id="inv-leitura" style="font-size:.8rem;color:var(--sub);margin-top:12px;line-height:1.5"></div>
   </div>
 
   <!-- Funnel -->
@@ -1373,7 +1382,7 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
   <!-- Gráfico diário + Campanhas lado a lado -->
   <div class="grid grid-cols-2 gap-4 mb-5">
     <div class="card">
-      <div style="font-weight:600;font-size:.9rem;margin-bottom:16px">Gasto & Cliques Diários</div>
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-2"><div style="font-weight:600;font-size:.9rem" class="meta-view-title">Gasto & Cliques Diários</div><div class="flex gap-1"><button onclick="setMetaView('dia')" class="tab-btn active meta-view-btn meta-view-btn-dia" style="padding:3px 10px;font-size:.72rem">Dia</button><button onclick="setMetaView('semana')" class="tab-btn meta-view-btn meta-view-btn-semana" style="padding:3px 10px;font-size:.72rem">Semana</button><button onclick="setMetaView('mes')" class="tab-btn meta-view-btn meta-view-btn-mes" style="padding:3px 10px;font-size:.72rem">Mês</button></div></div>
       <canvas id="chartMetaDiario2" height="260"></canvas>
     </div>
     <div class="card">
@@ -2085,8 +2094,43 @@ function updateChart(id, labels, datasetsData) {{
 }}
 
 // ─── Chart builders ───────────────────────────────────────────────────────────
-function buildMetaDiario(canvasId, mDays) {{
-  const labels = mDays.map(d => fAxis(d.data));
+let _metaView = 'dia';
+let _metaDays = [];
+
+function aggregateMetaDays(mDays, view) {{
+  if (view === 'dia') return mDays;
+  const agg = {{}};
+  for (const d of mDays) {{
+    let key;
+    if (view === 'semana') {{
+      const dt = new Date(d.data + 'T12:00:00');
+      dt.setDate(dt.getDate() - dt.getDay());
+      key = dt.toISOString().slice(0,10);
+    }} else {{
+      key = d.data.slice(0,7);
+    }}
+    if (!agg[key]) agg[key] = {{data:key, gasto:0, cliques:0}};
+    agg[key].gasto   += (d.gasto||0);
+    agg[key].cliques += (d.cliques||0);
+  }}
+  return Object.values(agg).sort((a,b)=>a.data.localeCompare(b.data))
+    .map(d => ({{...d, gasto: Math.round(d.gasto*100)/100}}));
+}}
+
+function setMetaView(view) {{
+  _metaView = view;
+  document.querySelectorAll('.meta-view-btn').forEach(btn => {{
+    btn.classList.toggle('active', btn.classList.contains('meta-view-btn-' + view));
+  }});
+  const t = {{dia:'Diários', semana:'Semanais', mes:'Mensais'}}[view];
+  document.querySelectorAll('.meta-view-title').forEach(el => el.textContent = 'Gasto & Cliques ' + t);
+  buildMetaDiario('chartMetaDiario',  _metaDays);
+  buildMetaDiario('chartMetaDiario2', _metaDays);
+}}
+
+function buildMetaDiario(canvasId, mDaysRaw) {{
+  const mDays = aggregateMetaDays(mDaysRaw, _metaView);
+  const labels = mDays.map(d => _metaView === 'mes' ? d.data : (_metaView === 'semana' ? 'Sem ' + fAxis(d.data) : fAxis(d.data)));
   makeChart(canvasId, {{
     type: 'bar',
     data: {{
@@ -2136,6 +2180,8 @@ function aggregateRezdyDays(rDays, view) {{
 
 function setRezdyView(view) {{
   _rezdyView = view;
+  const _rt = {{dia:'Bookings Dia & Fulfilments Dia', semana:'Bookings & Fulfilments por Semana', mes:'Bookings & Fulfilments por Mês'}}[view];
+  document.querySelectorAll('.rezdy-view-title').forEach(el => el.textContent = _rt);
   document.querySelectorAll('.rezdy-view-btn').forEach(btn => {{
     const isActive = btn.classList.contains('rezdy-view-btn-' + view);
     btn.classList.toggle('active', isActive);
@@ -2158,8 +2204,10 @@ function buildRezdyDiario(canvasId, rDays) {{
     if (_rezdyView === 'mes') return date.slice(0,7);
     return date;
   }};
-  const from = rDays.length ? rDays[0].data : '';
-  const to   = rDays.length ? rDays[rDays.length-1].data : '';
+  // usa as datas diárias reais (no semanal/mensal rDays traz chaves agregadas, ex.: '2026-11')
+  const _raw = (_rezdyDays && _rezdyDays.length) ? _rezdyDays : rDays;
+  const from = _raw.length ? _raw[0].data : '';
+  const to   = _raw.length ? _raw[_raw.length-1].data : '';
   const fulfMap = {{}};
   for (const b of BOOKINGS) {{
     if (b.t && b.t >= from && b.t <= to) {{
@@ -2479,6 +2527,129 @@ function renderPagamentos(from, to) {{
   setHtml('vg-pag-nao', partes.length ? 'Não entram no recebido · ' + partes.join(' · ') : '');
 }}
 
+// ─── Investimento Meta × Bookings ───────────────────────────────────────────
+let _invView = 'semana';
+let _invFrom = '', _invTo = '';
+
+function setInvView(view) {{
+  _invView = view;
+  document.querySelectorAll('.inv-view-btn').forEach(btn => btn.classList.toggle('active', btn.classList.contains('inv-view-btn-' + view)));
+  buildInvBookings(_invFrom, _invTo);
+}}
+
+function _pearson(xs, ys) {{
+  const n = xs.length;
+  if (n < 4) return null;
+  const mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0, sxx=0, syy=0;
+  for (let i=0;i<n;i++) {{ const dx=xs[i]-mx, dy=ys[i]-my; sxy+=dx*dy; sxx+=dx*dx; syy+=dy*dy; }}
+  if (!sxx || !syy) return null;
+  return sxy/Math.sqrt(sxx*syy);
+}}
+
+function _forcaCorr(r) {{
+  if (r === null) return 'dados insuficientes';
+  const a = Math.abs(r);
+  const f = a >= .7 ? 'forte' : a >= .4 ? 'moderada' : a >= .2 ? 'fraca' : 'praticamente nula';
+  return f + (a >= .2 ? (r > 0 ? ' positiva' : ' negativa') : '');
+}}
+
+function buildInvBookings(from, to) {{
+  _invFrom = from; _invTo = to;
+  const view = _invView;
+  const tEl = document.getElementById('inv-title');
+  if (tEl) tEl.textContent = 'Investimento Meta × Bookings (' + {{dia:'diário', semana:'semanal', mes:'mensal'}}[view] + ')';
+
+  // limita ao intervalo em que existe dado de Meta
+  const metaDias = META_DATA.diario.filter(d => d.data >= from && d.data <= to);
+  if (!metaDias.length) {{
+    makeChart('chartInvBookings', {{type:'bar', data:{{labels:[], datasets:[]}}}});
+    setHtml('inv-stats', '');
+    setHtml('inv-leitura', 'Sem dados de Meta Ads neste período.');
+    return;
+  }}
+  const mFrom = metaDias[0].data, mTo = metaDias[metaDias.length-1].data;
+
+  const bucket = date => {{
+    if (view === 'dia') return date;
+    if (view === 'semana') {{ const d = new Date(date + 'T12:00:00'); d.setDate(d.getDate() - d.getDay()); return d.toISOString().slice(0,10); }}
+    return date.slice(0,7);
+  }};
+  const agg = {{}};
+  const get = k => (agg[k] = agg[k] || {{gasto:0, online:0, total:0, dias:0}});
+  for (const d of metaDias) {{ const o = get(bucket(d.data)); o.gasto += (d.gasto||0); o.dias++; }}
+  for (const b of BOOKINGS) {{
+    if (b.s !== 'CONFIRMED' || !b.d || b.d < mFrom || b.d > mTo) continue;
+    const o = get(bucket(b.d));
+    o.total++;
+    if ((b.f||'').toUpperCase() === 'ONLINE') o.online++;
+  }}
+  const keys   = Object.keys(agg).sort();
+  const gasto  = keys.map(k => Math.round(agg[k].gasto*100)/100);
+  const online = keys.map(k => agg[k].online);
+  const total  = keys.map(k => agg[k].total);
+  const lbl = k => view === 'mes' ? k : (view === 'semana' ? 'Sem ' + fAxis(k) : fAxis(k));
+
+  makeChart('chartInvBookings', {{
+    type: 'bar',
+    data: {{
+      labels: keys.map(lbl),
+      datasets: [
+        {{ label:'Gasto Meta (R$)', data:gasto, backgroundColor:'rgba(99,102,241,.55)', borderRadius:3, yAxisID:'y', order:3 }},
+        {{ label:'Bookings online', data:online, type:'line', borderColor:'#22c55e', backgroundColor:'#22c55e', tension:.3, pointRadius:3, yAxisID:'y1', order:1 }},
+        {{ label:'Bookings total', data:total, type:'line', borderColor:'#f59e0b', backgroundColor:'#f59e0b', borderDash:[5,4], tension:.3, pointRadius:2, yAxisID:'y1', order:2 }},
+      ]
+    }},
+    options: {{
+      responsive:true, interaction:{{mode:'index', intersect:false}},
+      plugins:{{
+        legend:{{labels:{{boxWidth:12}}}},
+        tooltip:{{callbacks:{{label: c => c.dataset.yAxisID === 'y' ? ' Gasto: ' + fBRL(c.parsed.y) : ' ' + c.dataset.label + ': ' + c.parsed.y}}}}
+      }},
+      scales:{{
+        y:{{position:'left', beginAtZero:true, grid:{{color:'rgba(51,65,85,.4)'}}, ticks:{{callback:v=>'R$'+v.toLocaleString('pt-BR')}}, title:{{display:true, text:'Gasto'}}}},
+        y1:{{position:'right', beginAtZero:true, grid:{{drawOnChartArea:false}}, title:{{display:true, text:'Bookings'}}}},
+        x:{{grid:{{display:false}}, ticks:{{maxTicksLimit:16}}}}
+      }}
+    }}
+  }});
+
+  // Estatísticas
+  const soma = a => a.reduce((x,y)=>x+y,0);
+  const sG = soma(gasto), sO = soma(online), sT = soma(total);
+  // só períodos completos entram na correlação (semana/mês cortados distorcem)
+  const diasNoBucket = k => view === 'dia' ? 1 : view === 'semana' ? 7 : new Date(+k.slice(0,4), +k.slice(5,7), 0).getDate();
+  const idx = keys.map((k,i)=>i).filter(i => agg[keys[i]].dias >= diasNoBucket(keys[i]));
+  const nInc = keys.length - idx.length;
+  const cg = idx.map(i=>gasto[i]), co = idx.map(i=>online[i]), ct = idx.map(i=>total[i]);
+  const rOn  = _pearson(cg, co);
+  const rTot = _pearson(cg, ct);
+  const rLag = cg.length > 4 ? _pearson(cg.slice(0,-1), co.slice(1)) : null;
+  const unid = {{dia:'dia', semana:'semana', mes:'mês'}}[view];
+  const fr = r => r === null ? '—' : r.toFixed(2).replace('.', ',');
+  const card = (lab, val, sub, cor) => '<div style="background:var(--surface2);border-radius:10px;padding:10px 12px"><div class="kpi-label">' + lab + '</div><div style="font-size:1.15rem;font-weight:700;color:' + (cor||'var(--text)') + '">' + val + '</div><div style="font-size:.7rem;color:var(--sub)">' + sub + '</div></div>';
+  setHtml('inv-stats',
+    card('Correlação gasto × online', fr(rOn), _forcaCorr(rOn), 'var(--green)') +
+    card('Correlação gasto × total', fr(rTot), _forcaCorr(rTot), 'var(--amber)') +
+    card('Efeito com atraso', fr(rLag), 'gasto de um período × bookings online do seguinte', 'var(--cyan)') +
+    card('Custo por booking online', sO ? fBRL(sG/sO) : '—', fBRL(sG) + ' ÷ ' + sO + ' · por booking total: ' + (sT ? fBRL(sG/sT) : '—'), 'var(--indigo)')
+  );
+
+  let leitura;
+  if (rOn === null) {{
+    leitura = 'Poucos períodos completos para medir a relação' + (view !== 'dia' ? ' (semanas/meses cortados pelo filtro de datas não entram no cálculo)' : '') + '. Use um período maior ou a visão diária.';
+  }} else {{
+    const atraso = (rLag !== null && rLag >= .3 && rLag > rOn + .1)
+      ? ' A relação fica mais forte com atraso de um(a) ' + unid + ' (' + fr(rLag) + '), o que sugere que parte das reservas acontece depois de ver o anúncio.'
+      : '';
+    const poucos = idx.length < 8 ? ' <b>Atenção:</b> com só ' + idx.length + ' pontos o número é instável; amplie o período (ex.: 90 dias) ou use a visão diária.' : '';
+    const fora = nInc ? nInc + ' ' + (view === 'semana' ? 'semana(s) incompleta(s)' : 'mês(es) incompleto(s)') + ' fora do cálculo' : '';
+    leitura = 'No período, a correlação entre gasto e bookings online é <b>' + _forcaCorr(rOn) + '</b> (' + fr(rOn) + ', em ' + idx.length + ' pontos' + (fora ? '; ' + fora : '') + ').' + atraso + poucos +
+      ' <span style="opacity:.75">Correlação mostra se os dois sobem e descem juntos, mas não prova causa: sazonalidade, feriados e clima também mexem nos bookings. A partir de 0,4 já vale olhar com atenção.</span>';
+  }}
+  setHtml('inv-leitura', leitura);
+}}
+
 // ─── Date range apply ─────────────────────────────────────────────────────────
 function applyDateRange(from, to, prev, fulfilTo) {{
   currentFrom = from; currentTo = to;
@@ -2602,6 +2773,7 @@ function applyDateRange(from, to, prev, fulfilTo) {{
   setText('rk-fulfilments-sub', `${{fulfReal}} realizados · ${{fulfCiclo.length - fulfReal}} agendados · até ${{fTo.slice(8,10)}}/${{fTo.slice(5,7)}}`);
 
   // ── Update charts ──
+  _metaDays = mDays;
   buildMetaDiario('chartMetaDiario', mDays);
   buildMetaDiario('chartMetaDiario2', mDays);
   _rezdyDays = rDays;
@@ -2610,6 +2782,7 @@ function applyDateRange(from, to, prev, fulfilTo) {{
   buildRezdyStatusDiario('chartRezdyStatusDiario', rDaysAgg);
   buildBookingVsFulfilment('chartBookingVsFulfilment', from, to, fTo);
   buildBookingsFonte(from, to);
+  buildInvBookings(from, to);
 
   // ── Tabelas e gráficos dinâmicos ──
   renderCampanhas(from, to);
@@ -4673,8 +4846,10 @@ def main():
             campanhas = buscar_meta_campanhas("last_30d")
             print(f"       {len(campanhas)} campanhas")
 
-            print("[ 3/8 ] Meta Ads — diario conta 90d...")
-            diario = buscar_meta_diario(90)
+            # histórico diário desde 01/01/2025 (mesmo início dos bookings do Rezdy) para as visões semanal/mensal
+            _dias_hist = (datetime.now().date() - datetime(2025, 1, 1).date()).days + 1
+            print(f"[ 3/8 ] Meta Ads — diario conta {_dias_hist}d (desde 01/01/2025)...")
+            diario = buscar_meta_diario(_dias_hist)
             print(f"       {len(diario)} dias")
 
             print("[ 4/8 ] Meta Ads — diário por campanha 90d...")
