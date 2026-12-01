@@ -1,0 +1,69 @@
+{
+  "fonte": "Google Ads, conta Vertical Rio (228-062-7997): Campanhas, Custo > 0, segmentado por mês; Histórico de alterações > Orçamento > Aumentar",
+  "coletado_em": "2026-11-30",
+  "atualizacao": "manual (o dashboard ainda não tem conexão com a API do Google Ads)",
+  "meses": {
+    "2026-09": {"campanhas": [
+      ["[LX][SEARCH][CONVERSAO][EN] - RJ", 9439.69, 58908, 2374, 360.53],
+      ["[LX][PMAX][RJ]", 2968.42, 104380, 5801, 1751.79],
+      ["[LX][SEARCH][INSTITUCIONAL][BR]", 191.75, 1578, 77, 17.32],
+      ["[LX][GDM][RJ][ABERTO][MSG]", 154.83, 9634, 166, 0],
+      ["[LX][SEARCH][CONVERSAO][BR] - RJ, SP, RS, SC", 127.55, 1776, 108, 8],
+      ["[LX][SEARCH][COMPRA][EN] - EUA, UK, FLO, California", 21.14, 175, 9, 2]
+    ]},
+    "2026-10": {"campanhas": [
+      ["[LX][SEARCH][CONVERSAO][EN] - RJ", 11894.35, 31001, 1017, 228.34],
+      ["[LX][PMAX][RJ]", 3628.83, 111456, 5598, 2569.87]
+    ]},
+    "2026-11": {"campanhas": [
+      ["[LX][SEARCH][CONVERSAO][EN] - RJ", 12142.45, 15677, 956, 842.79],
+      ["[LX][PMAX][RJ]", 4715.65, 321459, 12518, 2814.78],
+      ["[LX][SEARCH][COMPRA][EN] - EUA, UK, FLO, California", 499.11, 12647, 141, 14.70],
+      ["[LX][SEARCH][INSTITUCIONAL][BR]", 383.82, 1983, 80, 13.00],
+      ["[LX][SEARCH][CONVERSAO][BR] - RJ, SP, RS, SC", 368.14, 1171, 73, 59.01]
+    ]}
+  },
+  "colunas_campanha": ["campanha", "custo", "impressoes", "cliques", "conversoes"],
+  "acoes_conversao_periodo": {
+    "periodo": "2026-09-01 a 2026-11-30",
+    "acoes": [
+      ["GA4 initiate_checkout", 8491.52],
+      ["Conversation started", 92],
+      ["GA4 submit_form_page_book", 84.31],
+      ["GA4 purchase", 11.31],
+      ["Calls from ads", 3]
+    ],
+    "nota": "98% das conversões do painel são initiate_checkout. A tag Purchase consta como não verificada no Google Ads."
+  },
+  "orcamento": [
+    ["2026-10-14", "[LX][SEARCH][CONVERSAO][EN] - RJ", 450.00, 495.00],
+    ["2026-10-14", "[LX][PMAX][RJ]", 107.61, 131.09],
+    ["2026-10-16", "[LX][SEARCH][CONVERSAO][EN] - RJ", 445.50, 556.88],
+    ["2026-10-16", "[LX][PMAX][RJ]", 117.98, 147.48],
+    ["2026-10-28", "[LX][PMAX][RJ]", 99.00, 120.00],
+    ["2026-10-28", "[LX][SEARCH][CONVERSAO][EN] - RJ", 423.00, 465.30],
+    ["2026-10-28", "[LX][SEARCH][CONVERSAO][EN] - RJ", 465.30, 511.83],
+    ["2026-10-30", "[LX][PMAX][RJ]", 120.00, 150.00],
+    ["2026-10-30", "[LX][PMAX][RJ]", 150.00, 165.00],
+    ["2026-11-17", "[LX][SEARCH][COMPRA][EN] - EUA, UK, FLO, California", 15.00, 25.00],
+    ["2026-11-17", "[LX][SEARCH][INSTITUCIONAL][BR]", 17.00, 30.00],
+    ["2026-11-18", "[LX][SEARCH][CONVERSAO][BR] - RJ, SP, RS, SC", 7.00, 15.00],
+    ["2026-11-18", "[LX][SEARCH][COMPRA][EN] - EUA, UK, FLO, California", 25.00, 35.00],
+    ["2026-11-18", "[LX][SEARCH][COMPRA] [ES]- AR, PR, CHL", 15.00, 20.00],
+    ["2026-11-18", "[LX][PMAX][RJ]", 80.00, 100.00],
+    ["2026-11-19", "[LX][PMAX][RJ]", 100.00, 150.00],
+    ["2026-11-19", "[LX][SEARCH][INSTITUCIONAL][BR]", 30.00, 50.00],
+    ["2026-11-19", "[LX][SEARCH][CONVERSAO][EN] - RJ", 400.00, 430.00],
+    ["2026-11-21", "[LX][PMAX][RJ]", 150.00, 200.00],
+    ["2026-11-22", "[LX][SEARCH][CONVERSAO][EN] - RJ", 430.00, 537.50],
+    ["2026-11-22", "[LX][SEARCH][COMPRA] [ES]- AR, PR, CHL", 3.00, 20.00],
+    ["2026-11-22", "[LX][PMAX][RJ]", 200.00, 250.00],
+    ["2026-11-24", "[LX][SEARCH][CONVERSAO][EN] - RJ", 340.00, 425.00],
+    ["2026-11-24", "[LX][SEARCH][CONVERSAO][EN] - RJ", 425.00, 531.25],
+    ["2026-11-24", "[LX][PMAX][RJ]", 120.00, 200.00],
+    ["2026-11-24", "[LX][SEARCH][COMPRA][EN] - EUA, UK, FLO, California", 35.00, 45.00],
+    ["2026-11-24", "[LX][SEARCH][INSTITUCIONAL][BR]", 20.00, 45.00],
+    ["2026-11-24", "[LX][SEARCH][COMPRA] [ES]- AR, PR, CHL", 10.00, 50.00]
+  ],
+  "orcamento_nota": "Amostra dos aumentos com valor lido no histórico (mais de 50 aumentos no período, intercalados com cortes). Em 27 e 29/11 os orçamentos voltaram a Search EN RJ R$ 250, PMax R$ 50, Institucional e Compra EN R$ 10/dia; a Compra ES foi pausada em 29/11 sem gasto."
+}

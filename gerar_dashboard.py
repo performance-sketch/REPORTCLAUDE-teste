@@ -1203,6 +1203,7 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
       <button class="tab-btn active" onclick="switchTab('visao',this)">Visão Geral</button>
       <button class="tab-btn" onclick="switchTab('meta',this)">Meta Ads</button>
       <button class="tab-btn" onclick="switchTab('rezdy',this)">Rezdy Bookings</button>
+      <button class="tab-btn" data-tab-btn="comparativo" onclick="switchTab('comparativo',this)">Comparativo Mensal</button>
     </div>
     <!-- Date range picker global -->
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -1876,6 +1877,9 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
 
 
 
+
+<!-- ═══════════════════════════ COMPARATIVO MENSAL ═══════════════════════ -->
+<div id="tab-comparativo" class="tab-content pt-3" style="display:none"><div id="cmpm-root"></div></div>
 
 </main>
 
@@ -4779,6 +4783,7 @@ function vrCopyAnnotationMsg(evt) {{
 }})();
 </script>
 <script src="comparacao.js?v={_versao_arquivo('comparacao.js')}"></script>
+<script src="comparativo-mensal.js?v={_versao_arquivo('comparativo-mensal.js')}"></script>
 </body>
 </html>"""
     return html

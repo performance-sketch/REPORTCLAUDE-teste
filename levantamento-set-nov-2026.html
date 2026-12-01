@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Levantamento Set–Nov 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: material de apoio para o relatório trimestral
+   IDEA boletim de banco central: achado no topo, tabelas com régua fina, números alinhados
+   PICTURE barras mensais pareadas: investimento Meta × bookings Rezdy
+   COLOUR branco, tinta #14161a, teal profundo #0b5d63, cinza de régua; noite #0d1416
+   TYPE Libre Caslon Text (títulos) + Inter (texto e números)
+   LAYOUT título no alto; gráfico em 2/3 e coluna de números em 1/3; tópicos em bandas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6168,#9aa7a8);--rule:light-dark(#dfe3e6,#24343a);--teal:light-dark(#0b5d63,#4fb3b9);--soft:light-dark(#eef5f5,#13242a);--up:light-dark(#0b7a4b,#5fd39a);--down:light-dark(#b3261e,#ff8a80);--warn:light-dark(#fff6e0,#2a2412);--gold:light-dark(#c98a00,#e8b54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--rule)}
+.band:first-child{border-top:0}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(30px,4.2vw,46px);max-width:24ch}
+h2{font-size:clamp(24px,2.6vw,32px)}
+h3{font-size:17px;margin:28px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:17px;color:var(--mute);max-width:70ch}
+.src{font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;margin-top:24px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;gap:0;align-content:start}
+.kpi{border-top:1px solid var(--rule);padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.kpi b{font-size:26px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.up{color:var(--up)}.down{color:var(--down)}
+.chart{display:grid;gap:18px}
+.mo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+.mo>strong{font-size:15px}
+.bars{display:grid;gap:5px}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:20px;border-radius:2px;flex:none}
+.bar .a{background:var(--teal)}.bar .g{background:var(--gold)}.stack{display:flex;flex:none;height:20px;border-radius:2px;overflow:hidden}.stack i{border-radius:0}.bar .b{background:color-mix(in srgb,var(--teal) 30%,var(--bg))}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto;margin:8px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--ink)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.hl td{background:var(--soft)}
+td.n{font-weight:600}
+.note{background:var(--warn);border-left:3px solid #c98a00;padding:10px 14px;font-size:14px;margin:12px 0;max-width:80ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:16px}
+.card h3{margin-top:0}
+ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;margin-top:16px}
+.cr{border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.cr img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--soft)}
+.cr div{padding:10px 12px 12px;font-size:14px;display:grid;gap:4px}
+.cr .t{font-weight:600;font-size:15px;line-height:1.3}
+.cr .m{color:var(--mute);font-variant-numeric:tabular-nums}
+.cr a{color:var(--teal);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.cr a:hover{text-decoration:underline}
+.rk{display:inline-block;background:var(--teal);color:var(--bg);font-weight:700;font-size:12px;border-radius:3px;padding:1px 6px;margin-right:6px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+</head>
+<body>
+
+
+<div class="band"><div class="in">
+<h1>Novembro teve o maior investimento do trimestre, e a campanha de mensagem multiplicou por 9 as conversas</h1>
+<p class="src" style="margin-bottom:10px"><a href="./#comparativo" style="color:var(--teal)">Abrir o Comparativo Mensal no Dashboard Vertical ↗</a></p>
+<p class="lede">Levantamento de setembro a novembro de 2026 para o relatório final: Meta Ads e Google Ads mês a mês, campanhas que receberam mais verba, resultados da campanha de mensagem, reservas no Rezdy e os criativos com melhor desempenho. A mídia paga somou R$ 35,4 mil em novembro (Meta R$ 17,3 mil + Google R$ 18,1 mil).</p>
+<div class="top">
+ <div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>Meta Ads (R$)</span><span><i style="background:var(--gold)"></i>Google Ads (R$)</span><span><i style="background:color-mix(in srgb,var(--teal) 30%,var(--bg))"></i>Bookings confirmados (Rezdy)</span></div>
+  <div class="chart" id="chart" style="margin-top:16px"></div>
+  <p class="src" style="margin-top:14px">Investimento por mês nas contas Meta e Google, incluindo o dia 30/11 parcial. Bookings contados pela data de criação no Rezdy, em todos os canais.</p>
+ </div>
+ <div class="kpis">
+  <div class="kpi"><span>Mídia paga em nov. (Meta + Google)</span><b>R$ 35.421</b><span class="up">+21% vs out.</span></div>
+  <div class="kpi"><span>Investimento Meta em nov.</span><b>R$ 17.312</b><span class="up">+26,5% vs out.</span></div>
+  <div class="kpi"><span>Investimento Google em nov.</span><b>R$ 18.109</b><span class="up">+16,7% vs out.</span></div>
+  <div class="kpi"><span>Conversas iniciadas em nov.</span><b>254</b><span class="up">28 em out.</span></div>
+  <div class="kpi"><span>Custo por conversa em nov.</span><b>R$ 68</b><span class="up">R$ 489 em out.</span></div>
+  <div class="kpi"><span>Bookings em nov.</span><b>303</b><span class="up">+33% vs out.</span><span class="down">−18% vs nov/25</span></div>
+  <div class="kpi"><span>Receita Rezdy em nov.</span><b>R$ 1,13 mi</b><span class="up">+34% vs out.</span><span>= nov/25</span></div>
+ </div>
+</div>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>1. Meta Ads: investimento e custo mês a mês</h2>
+<p>O investimento subiu 28% de setembro para outubro e mais 27% de outubro para novembro. Em novembro o CPC caiu e o CTR voltou a 4,65%. O custo por conversa caiu de R$ 489 para R$ 68 porque a campanha de mensagem entrou no ar em 10/11.</p>
+<div class="scroll"><table>
+<thead><tr><th>Métrica (conta toda)</th><th>Set</th><th>Out</th><th>Nov</th><th>Out vs Set</th><th>Nov vs Out</th></tr></thead>
+<tbody id="tMeta"></tbody></table></div>
+<p class="src">Fonte: Meta Insights da conta act_2613909812239242, a mesma série do Dashboard Vertical, atualizada pelo CI hoje às 23:58 UTC. Conferido com o Gerenciador de Anúncios: R$ 41.245,27 de 01/09 a 29/11, valor idêntico. “Conversas” são as conversas iniciadas por mensagem.</p>
+
+<h3>Por campanha, mês a mês</h3>
+<div class="scroll"><table>
+<thead><tr><th>Campanha</th><th>Mês</th><th>Gasto</th><th>Média/dia</th><th>Impressões</th><th>Cliques</th><th>CPC</th><th>Conversas</th><th>Custo/conversa</th></tr></thead>
+<tbody id="tCamp"></tbody></table></div>
+<p class="src">A divisão por campanha começa em 02/09. Os R$ 392 gastos em 01/09 aparecem só no total da conta. A média por dia considera apenas os dias com veiculação.</p>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>2. Campanhas que receberam aumento de orçamento</h2>
+<p>Os aumentos foram identificados pelo salto no gasto médio diário, porque o histórico de alterações do Gerenciador não pôde ser exportado nesta coleta. Vale confirmar as datas exatas em Gerenciador → Histórico de atividades.</p>
+<div class="two">
+ <div class="card"><h3>[LX][TRAFEGO-SITE][PAGE VIEW][ABO]</h3>
+ <ul>
+  <li><b>Set:</b> subiu de cerca de R$ 130/dia (03–07/09) para cerca de R$ 410/dia (13–16/09), com pico de R$ 628 em 16/09.</li>
+  <li><b>Out:</b> foi reduzida em 20/10 para cerca de R$ 130/dia e voltou a subir em 30/10, para cerca de R$ 300/dia.</li>
+  <li><b>Nov:</b> novo aumento a partir de 19/11 (cerca de R$ 375/dia) e pico na semana da Black Friday, de 24 a 29/11 (cerca de R$ 480/dia, com R$ 614 em 25/11).</li>
+  <li><b>Resultado:</b> o CPC caiu de R$ 0,22 em set. para R$ 0,15 em nov., e os cliques de nov. cresceram 31% sobre out. Na semana de 23/11, o gasto subiu 78% e os cliques 61% (o CPC semanal foi de R$ 0,14 para R$ 0,15). A escala segurou a eficiência, mas a campanha gera poucas conversas (5 em nov.).</li>
+ </ul></div>
+ <div class="card"><h3>[LX] [MENSAGEM] [ABO] [TESTE]</h3>
+ <ul>
+  <li>Entrou no ar em 10/11 com cerca de R$ 70/dia.</li>
+  <li>Subiu a partir de 19–20/11 para cerca de R$ 90/dia, com pico de R$ 133 em 24/11.</li>
+  <li><b>Resultado:</b> as conversas ficaram estáveis (93 por semana, antes e depois do aumento), e o custo por conversa subiu de cerca de R$ 5,20 para R$ 6,85 (+32%). É um sinal de saturação do público nesse nível de verba.</li>
+ </ul></div>
+ <div class="card"><h3>[LX][TRAFEGO-SEGUIDORES][ABO]</h3>
+ <ul>
+  <li>Reativada em 13/10 com cerca de R$ 105/dia, caiu para cerca de R$ 35/dia no fim de outubro e voltou a cerca de R$ 100/dia em 04/11.</li>
+  <li>Teve um novo reforço de 19 a 22/11 (R$ 130 a R$ 167/dia).</li>
+  <li><b>Resultado:</b> o CPC subiu de R$ 0,36 em out. para R$ 0,54 em nov. Gerou 14 conversas em nov. (R$ 157 cada) e o criativo “surfandohorizontes” é o segundo que mais gerou conversas no período.</li>
+ </ul></div>
+ <div class="card"><h3>Campanhas que perderam verba</h3>
+ <ul>
+  <li><b>[PAGE VIEW][45-MIN]:</b> caiu de cerca de R$ 185/dia (início de nov.) para cerca de R$ 22/dia depois de 16/11.</li>
+  <li><b>[PAGE VIEW][DOORS - ON]:</b> caiu de cerca de R$ 60/dia para cerca de R$ 37/dia na última semana.</li>
+  <li><b>[LEADFORM-45MIN][TESTE]</b> e <b>[COMRA]</b> foram encerradas em outubro.</li>
+ </ul></div>
+</div>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>Resultados das campanhas de mensagem</h2>
+<p>Em novembro, a [MENSAGEM][ABO][TESTE] respondeu por 224 das 254 conversas da conta, a R$ 7,08 cada. A campanha de tráfego principal paga R$ 1.900 por conversa. O anúncio “DINAMICO”, um criativo flexível com várias mídias, sozinho gerou 219 conversas a R$ 7,02 cada.</p>
+<div class="scroll"><table>
+<thead><tr><th>Campanha que gera mensagens</th><th>Mês</th><th>Gasto</th><th>Conversas</th><th>Custo/conversa</th><th>Cliques</th><th>CTR</th></tr></thead>
+<tbody>
+<tr class="hl"><td>[LX] [MENSAGEM] [ABO] [TESTE]</td><td>Nov</td><td>R$ 1.585,38</td><td class="n">224</td><td>R$ 7,08</td><td>1.099</td><td>0,93%</td></tr>
+<tr><td>[LX][TRAFEGO-SEGUIDORES][ABO]</td><td>Nov</td><td>R$ 2.204,24</td><td>14</td><td>R$ 157,45</td><td>4.108</td><td>4,83%</td></tr>
+<tr><td>[LX][TRAFEGO-SEGUIDORES][ABO]</td><td>Out</td><td>R$ 1.783,12</td><td>11</td><td>R$ 162,10</td><td>4.980</td><td>3,20%</td></tr>
+<tr><td>[LX}[LEADFORM-45MIN][TESTE]</td><td>Out</td><td>R$ 1.911,48</td><td>8</td><td>R$ 238,94</td><td>1.948</td><td>1,29%</td></tr>
+<tr><td>[LX] [COMRA]</td><td>Set</td><td>R$ 375,34</td><td>3</td><td>R$ 125,11</td><td>331</td><td>1,48%</td></tr>
+</tbody></table></div>
+<p class="src">Conversas semanais da [MENSAGEM]: 33 na semana de 09/11 (que começou em 10/11), 93 na de 16/11, 93 na de 23/11 e 5 em 30/11 (parcial).</p>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>3. Google Ads</h2>
+<p>O Google investiu R$ 46,5 mil no trimestre, acima dos R$ 41,7 mil do Meta, com alta de 20% em outubro e de 17% em novembro. A Search em inglês para o RJ concentra 72% da verba, e o CPC dela triplicou (de R$ 3,98 para R$ 12,70) enquanto os cliques caíram de 2.374 para 956. Em novembro, o PMax dobrou os cliques com CPC de R$ 0,38.</p>
+<div class="scroll"><table>
+<thead><tr><th>Métrica (Google Ads, conta toda)</th><th>Set</th><th>Out</th><th>Nov</th><th>Out vs Set</th><th>Nov vs Out</th></tr></thead>
+<tbody id="tG"></tbody></table></div>
+<p class="src">Fonte: Google Ads, conta Vertical Rio (228-062-7997), segmentada por mês, de 01/09 a 30/11. Seis campanhas tiveram gasto no período.</p>
+<div class="note">As conversões do Google não são reservas. Das 8.682 do trimestre, 8.492 (98%) são <b>initiate_checkout</b> do GA4. Compras (GA4 purchase) foram só 11,3, conversas iniciadas 92, formulários de reserva 84 e ligações 3. O Google Ads também avisa que a tag de conversão “Purchase” ainda não foi verificada. Para o relatório, use custo por compra ou por conversa, não o “custo por conversão” do painel.</div>
+<h3>Por campanha, mês a mês</h3>
+<div class="scroll"><table>
+<thead><tr><th>Campanha</th><th>Mês</th><th>Gasto</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>Conversões*</th></tr></thead>
+<tbody id="tGC"></tbody></table></div>
+<p class="src">* Conversões do painel, quase todas initiate_checkout. A [GDM][MSG] é Display, e os cliques dela incluem engajamentos.</p>
+<h3>Aumentos de orçamento no Google (Histórico de alterações)</h3>
+<p>Houve mais de 50 aumentos manuais no período, quase sempre na Search EN RJ e no PMax, intercalados com cortes. O padrão é de ajuste fino diário, não de degraus planejados.</p>
+<div class="two">
+ <div class="card"><h3>Set–Out: ajustes graduais</h3><ul>
+  <li>17, 24, 25 e 30/09: aumentos na Search EN RJ e no PMax.</li>
+  <li>13–16/10: Search EN RJ subiu de R$ 450 para R$ 495/dia e de R$ 445,50 para R$ 556,88/dia; PMax de R$ 107,61 para R$ 131,09 e de R$ 117,98 para R$ 147,48/dia.</li>
+  <li>28–30/10: Search EN RJ subiu de R$ 423 para R$ 511,83/dia; PMax de R$ 99 para R$ 165/dia.</li>
+  <li><b>Resultado:</b> o gasto da Search EN RJ cresceu 26% em outubro, mas os cliques caíram 57% (CPC de R$ 3,98 para R$ 11,70).</li>
+ </ul></div>
+ <div class="card"><h3>17–24/11: escalada para a Black Friday</h3><ul>
+  <li>Search EN RJ: de R$ 400 para R$ 537,50/dia (22/11) e para R$ 531,25/dia (24/11).</li>
+  <li>PMax: de R$ 80 para R$ 250/dia entre 18 e 22/11; ficou em R$ 200/dia em 24/11.</li>
+  <li>Institucional BR: de R$ 17 para R$ 45/dia (24/11, recomendação do Google aplicada).</li>
+  <li>Compra EN (EUA/UK): de R$ 15 para R$ 45/dia. Compra ES (AR/PR/CHL): de R$ 3 para R$ 50/dia, sem gasto registrado; pausada em 29/11.</li>
+  <li>27 e 29/11: orçamentos reduzidos aos valores atuais (Search EN RJ R$ 250, PMax R$ 50, Institucional e Compra EN R$ 10/dia).</li>
+  <li><b>Resultado:</b> em novembro, os cliques do PMax dobraram (12.518) e as conversões da Search EN RJ subiram para 843, mas os cliques da Search ficaram estáveis (956 contra 1.017).</li>
+ </ul></div>
+</div>
+<p class="src">Para conferir os valores de todos os aumentos: Google Ads → Histórico de alterações → Orçamento → Aumentar.</p>
+<h3>Mídia paga total (Meta + Google) por booking</h3>
+<div class="scroll"><table>
+<thead><tr><th>Mês</th><th>Meta</th><th>Google</th><th>Total</th><th>Bookings</th><th>R$ mídia por booking</th></tr></thead>
+<tbody id="tMix"></tbody></table></div>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>4. Reservas (Rezdy, via Dashboard Vertical)</h2>
+<p>Em novembro, os bookings se recuperaram (+33% vs out.) com o maior ticket médio do ano (R$ 3.731). A receita empatou com novembro de 2025, mesmo com 18% menos reservas. O canal GetYourGuide (marketplace) cresceu para 27 bookings.</p>
+<div class="scroll"><table>
+<thead><tr><th>Rezdy (por data da reserva)</th><th>Set/26</th><th>Out/26</th><th>Nov/26</th><th>Nov vs Out</th><th>Set/25</th><th>Out/25</th><th>Nov/25</th><th>Nov vs Nov/25</th></tr></thead>
+<tbody id="tRez"></tbody></table></div>
+<p class="src">Fonte: dados do Rezdy embutidos em performance-sketch.github.io/REPORTCLAUDE (atualizado de hora em hora). Receita em R$, com extras incluídos. “Voos realizados” usam a data do passeio.</p>
+<div class="note">A taxa de conversão de carrinho do dashboard não é comparável com 2025. Os carrinhos abandonados registrados caíram de cerca de 400 por mês em 2025 para 24–41 em 2026, o que indica mudança na captura, não no comportamento. Por isso esse indicador ficou fora da tabela. Também em 2026, a maioria dos bookings está sem país (“??”), o que impede a leitura por mercado.</div>
+<h3>Investimento Meta por booking (indicador de eficiência, não é atribuição)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Mês</th><th>Investimento Meta</th><th>Bookings</th><th>R$ Meta por booking</th><th>Bookings online</th><th>R$ Meta por booking online</th></tr></thead>
+<tbody id="tEff"></tbody></table></div>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>5. Aumento de investimento × aumento de bookings</h2>
+<p>Mais verba não trouxe mais reservas. Em 52 semanas (01/12/25 a 23/11/26), a correlação entre o gasto semanal no Meta e os bookings confirmados ficou em <b>−0,17</b>. Com 1 e 2 semanas de defasagem, ficou em −0,15 e −0,20; só no canal online, −0,09. Por mês, a correlação é de −0,35. Nas 15 semanas em que a verba subiu 25% ou mais, os bookings subiram em 7 e caíram nas outras 8.</p>
+<div class="two">
+ <div>
+ <div class="scroll"><table>
+ <thead><tr><th>Mês</th><th>Meta</th><th>Bookings</th><th>R$ Meta por booking</th></tr></thead>
+ <tbody>
+ <tr><td>Dez/25</td><td>R$ 20.393</td><td>355</td><td>R$ 57</td></tr>
+ <tr><td>Jan/26</td><td>R$ 19.574</td><td>360</td><td>R$ 54</td></tr>
+ <tr class="hl"><td>Fev/26</td><td>R$ 8.578</td><td class="n">524</td><td>R$ 16</td></tr>
+ <tr><td>Mar/26</td><td>R$ 5.650</td><td>393</td><td>R$ 14</td></tr>
+ <tr><td>Abr/26</td><td>R$ 19.240</td><td>376</td><td>R$ 51</td></tr>
+ <tr class="hl"><td>Mai/26</td><td class="n">R$ 27.534</td><td>276</td><td>R$ 100</td></tr>
+ <tr><td>Jun/26</td><td>R$ 17.270</td><td>274</td><td>R$ 63</td></tr>
+ <tr><td>Jul/26</td><td>R$ 20.791</td><td>237</td><td>R$ 88</td></tr>
+ <tr><td>Ago/26</td><td>R$ 12.448</td><td>247</td><td>R$ 50</td></tr>
+ <tr><td>Set/26</td><td>R$ 10.675</td><td>268</td><td>R$ 40</td></tr>
+ <tr><td>Out/26</td><td>R$ 13.687</td><td>227</td><td>R$ 60</td></tr>
+ <tr><td>Nov/26</td><td>R$ 17.312</td><td>298</td><td>R$ 58</td></tr>
+ </tbody></table></div>
+ <p class="src">Bookings vêm do comparacao.json do Dashboard Vertical (gerado em 30/11 às 08:33), por isso novembro tem 298 aqui e 303 no tópico 4. O Google ficou de fora da correlação porque só temos 3 meses de dados mensais. Somando Meta e Google, a mídia foi de R$ 23,6 mil em set. para R$ 29,2 mil em out. e R$ 35,4 mil em nov., enquanto os bookings fizeram 268, 227 e 298.</p>
+ </div>
+ <div>
+ <div class="scroll"><table>
+ <thead><tr><th>Semana com +25% de verba Meta</th><th>Gasto na semana</th><th>Bookings</th><th>Semana seguinte</th></tr></thead>
+ <tbody>
+ <tr><td>23/11</td><td>R$ 3.396 → R$ 4.862</td><td class="down">78 → 66</td><td>—</td></tr>
+ <tr><td>02/11</td><td>R$ 3.126 → R$ 4.176</td><td class="up">53 → 65</td><td>80</td></tr>
+ <tr><td>19/10</td><td>R$ 3.121 → R$ 4.278</td><td class="up">39 → 45</td><td>53</td></tr>
+ <tr><td>12/10</td><td>R$ 2.274 → R$ 3.121</td><td class="down">67 → 39</td><td>45</td></tr>
+ <tr><td>07/09</td><td>R$ 1.692 → R$ 2.403</td><td class="down">56 → 52</td><td>81</td></tr>
+ <tr><td>20/07</td><td>R$ 3.745 → R$ 7.762</td><td class="down">56 → 50</td><td>76</td></tr>
+ <tr><td>25/05</td><td>R$ 3.356 → R$ 6.799</td><td class="up">55 → 60</td><td>97</td></tr>
+ <tr><td>27/04</td><td>R$ 6.835 → R$ 9.666</td><td class="down">109 → 75</td><td>75</td></tr>
+ </tbody></table></div>
+ <p class="src">Correlação de Pearson. Correlação não é causalidade: a sazonalidade (Carnaval, férias, feriados) explica mais a variação de reservas do que a verba. O resultado indica que as campanhas atuais, focadas em visita e cliques, não movem as reservas de forma mensurável.</p>
+ </div>
+</div>
+
+<h3>Oportunidades</h3>
+<ol>
+ <li><b>Otimizar o Meta para compra, não para visita.</b> As campanhas que mais gastam são de Page View e compram cliques a cerca de R$ 0,15, sem relação com as reservas. Vale testar o objetivo Vendas (Purchase/InitiateCheckout) com o pixel e a API de Conversões no checkout do Rezdy.</li>
+ <li><b>Corrigir a medição de compras.</b> O Meta registrou só 3 compras em 30 dias, e no Google a tag “Purchase” está sem verificação: 98% das conversões são initiate_checkout. Sem a compra medida, nenhuma das plataformas otimiza para reserva.</li>
+ <li><b>Escalar a campanha de mensagem, medindo o fechamento.</b> Ela custa R$ 7 por conversa, mas o aumento de cerca de 30% em 19–20/11 não trouxe mais conversas. É preciso marcar as reservas fechadas pelo WhatsApp com a origem “Meta mensagem” para saber o custo por booking. Para escalar, vale usar novos criativos e públicos, não só mais orçamento.</li>
+ <li><b>Estabilizar a Search EN RJ no Google.</b> Ela fica com 72% da verba do Google e o CPC triplicou. Os orçamentos mudaram mais de 50 vezes no trimestre, o que reinicia o aprendizado do lance automático. Vale revisar termos amplos como “helicopter ride”, o de maior gasto.</li>
+ <li><b>Antecipar a verba para a alta temporada.</b> Fevereiro teve o recorde de bookings com um dos menores investimentos, enquanto maio e julho tiveram as maiores verbas e poucas reservas. A verba deve se concentrar nas semanas que antecedem dez–mar e os feriados.</li>
+ <li><b>Recuperar carrinhos abandonados.</b> A captura caiu de cerca de 400 por mês para menos de 50 desde setembro, e o e-mail de recuperação foi desativado em 26/11. Em 2025, os abandonos superavam os bookings.</li>
+ <li><b>Reaproveitar os criativos UGC.</b> Os criativos de criadores (sophiablairr, mozeialex, kikitamkiki) têm CTR de 5–9% e CPC de R$ 0,12–0,14. Eles podem ir para a campanha de mensagem e para uma campanha de vendas.</li>
+</ol>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>6. Criativos com melhor desempenho</h2>
+<p>Ranking de 02/09 a 30/11 por volume de cliques, somando todos os anúncios que usam o mesmo criativo, mais o principal criativo de mensagem. O link leva ao post usado no anúncio, conferido um a um no Gerenciador (“Ver post → Post do Instagram”). Vários são dark posts e não aparecem no feed do perfil.</p>
+<div class="grid" id="cr"></div>
+<p class="src" style="margin-top:14px">“DINAMICO” é um criativo flexível sem post publicado; a imagem é uma captura da prévia do anúncio. As demais thumbnails vêm do próprio post no Instagram. Métricas por mês para cada criativo não estavam disponíveis nesta coleta: o recorte é o trimestre.</p>
+</div></div>
+
+<script>
+{
+const IMG={"Dcgg8JDAbwE": "assets/criativos/Dcgg8JDAbwE.jpg", "DcgxPwCAaWT": "assets/criativos/DcgxPwCAaWT.jpg", "DcyUFbzg6HR": "assets/criativos/DcyUFbzg6HR.jpg", "DdrtDQNgWTf": "assets/criativos/DdrtDQNgWTf.jpg", "DdW6Us6gIms": "assets/criativos/DdW6Us6gIms.jpg", "DdW7MVkA7O4": "assets/criativos/DdW7MVkA7O4.jpg", "DfF8TVtgSd_": "assets/criativos/DfF8TVtgSd_.jpg", "DfFm4RZgFom": "assets/criativos/DfFm4RZgFom.jpg", "DfkBPp3gU_f": "assets/criativos/DfkBPp3gU_f.jpg", "DINAMICO": "assets/criativos/DINAMICO.png"};
+const brl=(v,d=0)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=v=>v.toLocaleString('pt-BR');
+const pct=(a,b)=>{if(!b)return '—';const p=(a/b-1)*100;return '<span class="'+(p>=0?'up':'down')+'">'+(p>=0?'+':'')+p.toFixed(1).replace('.',',')+'%</span>'};
+const pctInv=(a,b)=>{if(!b)return '—';const p=(a/b-1)*100;return '<span class="'+(p<=0?'up':'down')+'">'+(p>=0?'+':'')+p.toFixed(1).replace('.',',')+'%</span>'};
+const M={set:{g:10675.18,i:1382402,c:49027,cv:16},out:{g:13687.45,i:2138903,c:67855,cv:28},nov:{g:17312.12,i:2069906,c:96244,cv:254}};
+const R={'Set/26':{b:268,px:542,r:849829.81,on:108,ron:329335.81,int:149,mk:11,ex:85390,v:262,pv:532},'Out/26':{b:227,px:501,r:842012.53,on:92,ron:306682.53,int:129,mk:6,ex:78101,v:201,pv:425},'Nov/26':{b:303,px:648,r:1130523.5,on:140,ron:487914,int:136,mk:27,ex:94090,v:276,pv:576},'Set/25':{b:341,px:645,r:996195.15,on:233,ron:693985.15,int:108,mk:0,ex:90330,v:323,pv:620},'Out/25':{b:334,px:688,r:1077769.85,on:176,ron:563909.85,int:157,mk:1,ex:97830,v:296,pv:590},'Nov/25':{b:368,px:722,r:1126769.78,on:246,ron:744439.78,int:122,mk:0,ex:93500,v:352,pv:713}};
+// gráfico
+const GG={set:12903.38,out:15523.18,nov:18109.17};
+const mx=Math.max(...Object.keys(M).map(k=>M[k].g+GG[k])),bx=303;
+const lab={set:'Set',out:'Out',nov:'Nov'},bk={set:268,out:227,nov:303};
+document.getElementById('chart').innerHTML=Object.keys(M).map(k=>{const t=M[k].g+GG[k],w=`calc((100% - 110px) * ${t/mx})`;return `<div class="mo"><strong>${lab[k]}</strong><div class="bars"><div class="bar"><span class="stack" style="width:${w}"><i class="a" style="width:${M[k].g/t*100}%;height:20px"></i><i class="g" style="width:${GG[k]/t*100}%;height:20px"></i></span><span style="white-space:nowrap">${brl(t)}</span></div><div class="src" style="margin:-2px 0 2px">Meta ${brl(M[k].g)} · Google ${brl(GG[k])}</div><div class="bar"><i class="b" style="width:calc((100% - 110px) * ${bk[k]/bx})"></i><span style="white-space:nowrap">${bk[k]} bookings</span></div></div></div>`}).join('');
+// tabela meta
+const rows=[['Investimento',x=>brl(x.g,2),x=>x.g,0],['Impressões',x=>num(x.i),x=>x.i,0],['Cliques',x=>num(x.c),x=>x.c,0],['CTR',x=>(x.c/x.i*100).toFixed(2).replace('.',',')+'%',x=>x.c/x.i,0],['CPC',x=>brl(x.g/x.c,2),x=>x.g/x.c,1],['CPM',x=>brl(x.g/x.i*1000,2),x=>x.g/x.i,1],['Conversas iniciadas',x=>num(x.cv),x=>x.cv,0],['Custo por conversa',x=>brl(x.g/x.cv,2),x=>x.g/x.cv,1]];
+document.getElementById('tMeta').innerHTML=rows.map(([n,f,v,inv])=>{const P=inv?pctInv:pct;return `<tr><td>${n}</td><td>${f(M.set)}</td><td>${f(M.out)}</td><td class="n">${f(M.nov)}</td><td>${P(v(M.out),v(M.set))}</td><td>${P(v(M.nov),v(M.out))}</td></tr>`}).join('');
+// campanhas
+const C=[['[LX][TRAFEGO-SITE][PAGE VIEW][ABO]',[['Set',9669.18,29,1267405,44904,10],['Out',8272.69,31,1607029,49253,7],['Nov',9501.28,30,1362561,64664,5]]],
+['[LX][TRAFEGO-SITE][PAGE VIEW][ABO] [45-MIN]',[['Out',1466.14,9,206964,11491,2],['Nov',2597.76,30,329391,17716,4]]],
+['[LX][TRAFEGO-SITE][PAGE VIEW][ABO] [DOORS - ON]',[['Nov',1243.64,25,155423,7761,0]]],
+['[LX][TRAFEGO-SEGUIDORES][ABO]',[['Set',70.35,2,7518,229,0],['Out',1783.12,19,155725,4980,11],['Nov',2204.24,30,84995,4108,14]]],
+['[LX] [MENSAGEM] [ABO] [TESTE]',[['Nov',1585.38,21,117635,1099,224]]],
+['[LX}[LEADFORM-45MIN][TESTE]',[['Out',1911.48,9,150525,1948,8]]],
+['[LX] [COMRA]',[['Set',375.34,8,22389,331,3],['Out',254.02,2,18660,183,0]]],
+['[LX][TRAFEGO-SITE][ROCKINRIO]',[['Set',168.69,11,20700,847,1]]]];
+document.getElementById('tCamp').innerHTML=C.map(([n,ms])=>ms.map((m,i)=>`<tr${n.includes('MENSAGEM')?' class="hl"':''}><td>${i?'':n}</td><td>${m[0]}</td><td>${brl(m[1],2)}</td><td>${brl(m[1]/m[2],0)}</td><td>${num(m[3])}</td><td>${num(m[4])}</td><td>${brl(m[1]/m[4],2)}</td><td>${m[5]}</td><td>${m[5]?brl(m[1]/m[5],2):'—'}</td></tr>`).join('')).join('');
+// rezdy
+const rr=[['Bookings confirmados','b',num],['PAX','px',num],['Receita total','r',v=>brl(v)],['Ticket médio',null,null],['Bookings online (site)','on',num],['Receita online','ron',v=>brl(v)],['Bookings internos (WhatsApp/balcão)','int',num],['Marketplace (GYG)','mk',num],['Receita de extras','ex',v=>brl(v)],['Voos realizados (data do passeio)','v',num],['PAX voados','pv',num]];
+const ks=['Set/26','Out/26','Nov/26'],ky=['Set/25','Out/25','Nov/25'];
+const g=(k,f)=>f?R[k][f]:R[k].r/R[k].b;
+document.getElementById('tRez').innerHTML=rr.map(([n,f,fm])=>{fm=fm||(v=>brl(v));return `<tr><td>${n}</td>${ks.map(k=>`<td${k=='Nov/26'?' class="n"':''}>${fm(g(k,f))}</td>`).join('')}<td>${pct(g('Nov/26',f),g('Out/26',f))}</td>${ky.map(k=>`<td>${fm(g(k,f))}</td>`).join('')}<td>${pct(g('Nov/26',f),g('Nov/25',f))}</td></tr>`}).join('');
+document.getElementById('tEff').innerHTML=[['Set','set','Set/26'],['Out','out','Out/26'],['Nov','nov','Nov/26']].map(([l,m,r])=>`<tr><td>${l}</td><td>${brl(M[m].g,2)}</td><td>${R[r].b}</td><td>${brl(M[m].g/R[r].b,2)}</td><td>${R[r].on}</td><td>${brl(M[m].g/R[r].on,2)}</td></tr>`).join('');
+// google
+const G={set:{g:12903.38,i:176451,c:8535,cv:2139.64},out:{g:15523.18,i:142457,c:6615,cv:2798.21},nov:{g:18109.17,i:352937,c:13768,cv:3744.28}};
+const gr=[['Investimento',x=>brl(x.g,2),x=>x.g,0],['Impressões',x=>num(x.i),x=>x.i,0],['Cliques',x=>num(x.c),x=>x.c,0],['CTR',x=>(x.c/x.i*100).toFixed(2).replace('.',',')+'%',x=>x.c/x.i,0],['CPC médio',x=>brl(x.g/x.c,2),x=>x.g/x.c,1],['Conversões* (painel)',x=>num(Math.round(x.cv)),x=>x.cv,0]];
+document.getElementById('tG').innerHTML=gr.map(([n,f,v,inv])=>{const P=inv?pctInv:pct;return `<tr><td>${n}</td><td>${f(G.set)}</td><td>${f(G.out)}</td><td class="n">${f(G.nov)}</td><td>${P(v(G.out),v(G.set))}</td><td>${P(v(G.nov),v(G.out))}</td></tr>`}).join('');
+const GC=[['[LX][SEARCH][CONVERSAO][EN] - RJ',[['Set',9439.69,58908,2374,360.53],['Out',11894.35,31001,1017,228.34],['Nov',12142.45,15677,956,842.79]]],
+['[LX][PMAX][RJ]',[['Set',2968.42,104380,5801,1751.79],['Out',3628.83,111456,5598,2569.87],['Nov',4715.65,321459,12518,2814.78]]],
+['[LX][SEARCH][COMPRA][EN] - EUA, UK, FLO, California',[['Set',21.14,175,9,2],['Nov',499.11,12647,141,14.70]]],
+['[LX][SEARCH][INSTITUCIONAL][BR]',[['Set',191.75,1578,77,17.32],['Nov',383.82,1983,80,13]]],
+['[LX][SEARCH][CONVERSAO][BR] - RJ, SP, RS, SC',[['Set',127.55,1776,108,8],['Nov',368.14,1171,73,59.01]]],
+['[LX][GDM][RJ][ABERTO][MSG]',[['Set',154.83,9634,166,0]]]];
+document.getElementById('tGC').innerHTML=GC.map(([n,ms])=>ms.map((m,i)=>`<tr><td>${i?'':n}</td><td>${m[0]}</td><td>${brl(m[1],2)}</td><td>${num(m[2])}</td><td>${num(m[3])}</td><td>${(m[3]/m[2]*100).toFixed(2).replace('.',',')}%</td><td>${brl(m[1]/m[3],2)}</td><td>${num(Math.round(m[4]*10)/10)}</td></tr>`).join('')).join('');
+document.getElementById('tMix').innerHTML=[['Set','set','Set/26'],['Out','out','Out/26'],['Nov','nov','Nov/26']].map(([l,m,r])=>{const t=M[m].g+G[m].g;return `<tr><td>${l}</td><td>${brl(M[m].g)}</td><td>${brl(G[m].g)}</td><td class="n">${brl(t)}</td><td>${R[r].b}</td><td>${brl(t/R[r].b,2)}</td></tr>`}).join('');
+// criativos
+const CR=[['sophiablairr e outros 2','DfFm4RZgFom',6738,58256,5.24,0.12,5,3,'Page View (ABO, 45-MIN) e Leadform'],
+['Send to your next date 👀','DdW6Us6gIms',5920,28979,2.62,0.20,12,18,'Page View [ABO]'],
+['This is Brasil 🇧🇷','DdrtDQNgWTf',3113,18249,4.17,0.17,0,4,'Page View [ABO]'],
+['I think it’s time for rio 🇧🇷','DdW7MVkA7O4',3914,16755,2.85,0.23,2,4,'Page View [ABO]'],
+['a little reminder to look around :)','Dcgg8JDAbwE',3304,14836,2.89,0.22,1,1,'Page View [ABO]'],
+['mozeialex e vertical.rio','DfF8TVtgSd_',1618,11222,9.20,0.14,3,0,'Page View (ABO, 45-MIN) e Leadform'],
+['kikitamkiki','DcgxPwCAaWT',1072,7996,5.87,0.13,2,11,'Page View [ABO]'],
+['cartolota','DfkBPp3gU_f',909,5576,5.57,0.16,0,2,'Page View [ABO]'],
+['surfandohorizontes','DcyUFbzg6HR',2578,4245,3.54,0.61,23,2,'Seguidores [ABO]'],
+['DINAMICO (mensagem)','DINAMICO',1537,null,null,null,219,null,'[MENSAGEM][ABO][TESTE]']];
+document.getElementById('cr').innerHTML=CR.map((c,i)=>{const isD=c[1]=='DINAMICO';return `<div class="cr"><img alt="${c[0]}" src="${IMG[c[1]]}"><div><span class="t"><span class="rk">${i+1}</span>${c[0]}</span><span class="m">${c[8]}</span><span class="m">Gasto ${brl(c[2])}${c[3]?` · ${num(c[3])} cliques · CTR ${String(c[4]).replace('.',',')}% · CPC ${brl(c[5],2)}`:''}</span><span class="m">Conversas ${c[6]}${isD?` · ${brl(c[2]/c[6],2)} por conversa`:` · Add ao carrinho ${c[7]}`}</span>${isD?'<span class="m">Sem post no Instagram (criativo flexível)</span>':`<a href="https://www.instagram.com/p/${c[1]}/">instagram.com/p/${c[1]}</a>`}</div></div>`}).join('');
+}
+</script>
+
+</body>
+</html>
