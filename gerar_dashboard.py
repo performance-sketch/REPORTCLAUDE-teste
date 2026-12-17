@@ -1443,7 +1443,9 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
 <!-- ═══════════════════════════ REZDY ════════════════════════════════════ -->
 <div id="tab-rezdy" class="tab-content pt-3" style="display:none">
 
-  <div class="grid grid-cols-2 gap-3 mb-5">
+  <div class="card mb-5" id="rk-kpis">
+  <div style="font-weight:600;font-size:.9rem;margin-bottom:12px">Indicadores do período</div>
+  <div class="grid grid-cols-2 gap-3">
     <div class="card"><div class="kpi-label">Total Reservas</div><div class="kpi-val" id="rk-total">{rz["total"]}</div><div class="kpi-delta" id="rk-total-delta"></div></div>
     <div class="card"><div class="kpi-label">Confirmadas</div><div class="kpi-val" id="rk-conf" style="color:var(--green)">{rz["confirmadas"]}</div><div class="kpi-delta" id="rk-conf-delta"></div></div>
     <div class="card"><div class="kpi-label">Fulfilments</div><div class="kpi-val" id="rk-fulfilments" style="color:var(--cyan)">{rz["fulfilments"]}</div><div class="kpi-delta" id="rk-fulfilments-sub">pelo dia do voo</div></div>
@@ -1452,6 +1454,7 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
     <div class="card"><div class="kpi-label">Ticket Médio</div><div class="kpi-val" id="rk-ticket" style="font-size:1.3rem">{fmt_brl(rz["ticket_medio"])}</div><div class="kpi-delta" id="rk-ticket-delta"></div></div>
     <div class="card"><div class="kpi-label">Taxa Conversão</div><div class="kpi-val" id="rk-taxa" style="color:var(--cyan)">{fmt_pct(rz["taxa_conv"])}</div><div class="kpi-delta" id="rk-taxa-delta"></div></div>
     <div class="card"><div class="kpi-label">Projeção Mensal</div><div class="kpi-val" id="rk-proj" style="color:var(--amber);font-size:1.2rem">—</div><div class="kpi-delta" id="rk-proj-sub">confirmações estimadas</div></div>
+  </div>
   </div>
 
   <!-- VENDAS POR CANAL -->
@@ -4794,7 +4797,33 @@ function vrCopyAnnotationMsg(evt) {{
     aplicar(card, salvos.has(tituloDe(card)));
   }}
 
-  const prepararTodos = () => document.querySelectorAll('.card').forEach(preparar);
+  // Aba Rezdy: um só controle por card (o ▾). Esconde os "▲ Minimizar" antigos e o ▼ dos
+  // Vendedores, e reabre o que tiver ficado fechado por eles, para nada ficar preso.
+  function unificarLegado() {{
+    const tab = document.getElementById('tab-rezdy');
+    if (!tab) return;
+    tab.querySelectorAll('button[onclick^="toggleCard("]').forEach(b => {{
+      if (b.dataset.vrLeg) return;
+      b.dataset.vrLeg = '1';
+      const m = /toggleCard\\('([^']+)'/.exec(b.getAttribute('onclick') || '');
+      const corpo = m && document.getElementById(m[1]);
+      if (corpo) corpo.style.display = '';
+      b.style.display = 'none';
+    }});
+    const vp = document.getElementById('vend-perf');
+    if (vp && !vp.dataset.vrLeg) {{
+      vp.dataset.vrLeg = '1';
+      const h = vp.querySelector(':scope > [onclick]');
+      if (h) {{ h.removeAttribute('onclick'); h.style.cursor = ''; }}
+      const seta = document.getElementById('vend-perf-seta');
+      if (seta) seta.style.display = 'none';
+      const corpo = document.getElementById('vend-perf-body');
+      if (corpo) corpo.style.display = '';
+      try {{ localStorage.removeItem('vendPerfFechado'); }} catch (e) {{}}
+    }}
+  }}
+
+  const prepararTodos = () => {{ unificarLegado(); document.querySelectorAll('.card').forEach(preparar); }};
 
   window.vrMinimizarTodos = function (min) {{
     prepararTodos();
