@@ -1093,8 +1093,8 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
   .vg-pag-tr {{ height:10px; background:rgba(148,163,184,.08); border-radius:4px; }}
   .vg-pag-br {{ height:10px; background:#6366f1; border-radius:0 4px 4px 0; min-width:2px; }}
   .vg-pag-tb tbody tr:hover td {{ background:rgba(99,102,241,.06); }}
-  .vg-canais-grid {{ display:grid; grid-template-columns:240px 1fr; gap:24px; align-items:center; }}
-  @media (max-width:760px) {{ .vg-canais-grid {{ grid-template-columns:1fr; }} }}
+  .vg-canais-roscas {{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }}
+  @media (max-width:640px) {{ .vg-canais-roscas {{ grid-template-columns:1fr; }} }}
   .vg-canal-met {{ background:none; border:0; color:var(--sub); font-size:.78rem; font-weight:600; padding:5px 12px; border-radius:7px; cursor:pointer; }}
   .vg-canal-met.on {{ background:var(--indigo); color:#fff; }}
   .vg-canais-tb {{ width:100%; border-collapse:collapse; font-size:.82rem; }}
@@ -1265,33 +1265,6 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
     <div class="card"><div class="kpi-label">CPA (Gasto÷Conf.)</div><div class="kpi-val" id="vg-cpa" style="color:var(--amber)">—</div><div class="kpi-delta" id="vg-cpa-delta"></div></div>
     <div class="card"><div class="kpi-label">Ticket Médio Online</div><div class="kpi-val" id="vg-tk-online">—</div><div class="kpi-delta" id="vg-tk-online-delta"></div><div style="font-size:.68rem;color:var(--sub);margin-top:2px" id="vg-tk-online-sub"></div></div>
     <div class="card"><div class="kpi-label">Ticket Médio Interno</div><div class="kpi-val" id="vg-tk-interno">—</div><div class="kpi-delta" id="vg-tk-interno-delta"></div><div style="font-size:.68rem;color:var(--sub);margin-top:2px" id="vg-tk-interno-sub"></div></div>
-  </div>
-
-  <!-- VENDAS POR CANAL -->
-  <div class="mb-2" style="font-size:.7rem;color:var(--sub);text-transform:uppercase;letter-spacing:.08em">Vendas por canal</div>
-  <div class="card mb-6" id="vg-canais">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
-      <div style="font-weight:600;font-size:.9rem">Online × Interno × GYG (Negotiated Rate) <span style="font-weight:400;color:var(--sub);font-size:.75rem">· reservas confirmadas pela data da reserva, no período selecionado</span></div>
-      <div style="display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:3px;gap:3px">
-        <button type="button" class="vg-canal-met" data-met="receita" onclick="setCanalMetrica('receita')">Receita</button>
-        <button type="button" class="vg-canal-met" data-met="reservas" onclick="setCanalMetrica('reservas')">Reservas</button>
-      </div>
-    </div>
-    <div class="vg-canais-grid">
-      <div style="position:relative;width:220px;height:220px;margin:0 auto">
-        <canvas id="chartCanais" style="position:relative;z-index:1" role="img" aria-label="Gráfico de rosca: vendas por canal"></canvas>
-        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;z-index:0">
-          <div id="vg-canais-total" style="font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums">—</div>
-          <div id="vg-canais-total-lbl" style="font-size:.68rem;color:var(--sub);margin-top:2px">receita total</div>
-        </div>
-      </div>
-      <div style="overflow-x:auto">
-        <table class="vg-canais-tb">
-          <thead><tr><th>Canal</th><th class="r">Receita</th><th class="r">% receita</th><th class="r">Reservas</th><th class="r">% reservas</th><th class="r">Ticket médio</th></tr></thead>
-          <tbody id="vg-canais-body"></tbody>
-        </table>
-      </div>
-    </div>
   </div>
 
   <!-- VALORES RECEBIDOS POR MEIO DE PAGAMENTO -->
@@ -1479,6 +1452,48 @@ def gerar_html(meta, rezdy_dados, camps_diario, criativos, atualizado_em, organi
     <div class="card"><div class="kpi-label">Ticket Médio</div><div class="kpi-val" id="rk-ticket" style="font-size:1.3rem">{fmt_brl(rz["ticket_medio"])}</div><div class="kpi-delta" id="rk-ticket-delta"></div></div>
     <div class="card"><div class="kpi-label">Taxa Conversão</div><div class="kpi-val" id="rk-taxa" style="color:var(--cyan)">{fmt_pct(rz["taxa_conv"])}</div><div class="kpi-delta" id="rk-taxa-delta"></div></div>
     <div class="card"><div class="kpi-label">Projeção Mensal</div><div class="kpi-val" id="rk-proj" style="color:var(--amber);font-size:1.2rem">—</div><div class="kpi-delta" id="rk-proj-sub">confirmações estimadas</div></div>
+  </div>
+
+  <!-- VENDAS POR CANAL -->
+  <div class="mb-2" style="font-size:.7rem;color:var(--sub);text-transform:uppercase;letter-spacing:.08em">Vendas por canal</div>
+  <div class="card mb-6" id="vg-canais">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+      <div style="font-weight:600;font-size:.9rem">Online × Interno × GYG (Negotiated Rate) <span style="font-weight:400;color:var(--sub);font-size:.75rem">· reservas confirmadas pela data da reserva · período atual × período de comparação</span></div>
+      <div style="display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:3px;gap:3px">
+        <button type="button" class="vg-canal-met" data-met="receita" onclick="setCanalMetrica('receita')">Receita</button>
+        <button type="button" class="vg-canal-met" data-met="reservas" onclick="setCanalMetrica('reservas')">Reservas</button>
+      </div>
+    </div>
+    <div class="vg-canais-roscas">
+      <div style="text-align:center">
+        <div style="font-size:.72rem;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.06em">Período atual</div>
+        <div id="vg-canais-per" style="font-size:.72rem;color:var(--sub);margin:2px 0 8px">—</div>
+        <div style="position:relative;width:200px;height:200px;margin:0 auto">
+          <canvas id="chartCanais" style="position:relative;z-index:1" role="img" aria-label="Gráfico de rosca: vendas por canal (período atual)"></canvas>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;z-index:0">
+            <div id="vg-canais-total" style="font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums">—</div>
+            <div id="vg-canais-total-lbl" style="font-size:.68rem;color:var(--sub);margin-top:2px">receita total</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:.72rem;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.06em">Comparativo</div>
+        <div id="vg-canais-perAnt" style="font-size:.72rem;color:var(--sub);margin:2px 0 8px">—</div>
+        <div style="position:relative;width:200px;height:200px;margin:0 auto">
+          <canvas id="chartCanaisAnt" style="position:relative;z-index:1" role="img" aria-label="Gráfico de rosca: vendas por canal (comparativo)"></canvas>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;z-index:0">
+            <div id="vg-canais-totalAnt" style="font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums">—</div>
+            <div id="vg-canais-total-lblAnt" style="font-size:.68rem;color:var(--sub);margin-top:2px">receita total</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;margin-top:18px">
+      <table class="vg-canais-tb">
+        <thead><tr><th>Canal</th><th class="r">Atual</th><th class="r">% atual</th><th class="r">Comparativo</th><th class="r">% comp.</th><th class="r">Variação</th><th class="r">Ticket médio atual</th><th class="r">Ticket médio comp.</th></tr></thead>
+        <tbody id="vg-canais-body"></tbody>
+      </table>
+    </div>
   </div>
 
   <!-- Bookings & Fulfilments × Meteorologia (Open-Meteo, Lagoa) -->
@@ -2431,6 +2446,7 @@ const CANAIS_VG = [
   {{ id:'outros',  nome:'Outros',                cor:'#64748b' }},
 ];
 let _canalMetrica = 'receita';
+let _canalPer = null;
 function _canalDe(b) {{
   const f = (b.f || '').toUpperCase();
   if (f === 'MARKETPLACE_PREF_RATE' || /GYG/i.test(b.p || '')) return 'gyg';
@@ -2440,37 +2456,53 @@ function _canalDe(b) {{
 }}
 function setCanalMetrica(m) {{
   _canalMetrica = m;
-  renderCanais(currentFrom, currentTo);
+  if (_canalPer) renderCanais(..._canalPer);
 }}
-function renderCanais(from, to) {{
+function _aggCanais(from, to) {{
   const agg = {{}};
   CANAIS_VG.forEach(c => agg[c.id] = {{ receita:0, reservas:0 }});
+  if (!from || !to) return agg;
   for (const b of BOOKINGS) {{
     if (b.s !== 'CONFIRMED' || b.d < from || b.d > to) continue;
     const a = agg[_canalDe(b)];
     a.receita += b.v || 0; a.reservas++;
   }}
-  const lista = CANAIS_VG.filter(c => c.id !== 'outros' || agg.outros.reservas);
-  const totRec = lista.reduce((s, c) => s + agg[c.id].receita, 0);
-  const totRes = lista.reduce((s, c) => s + agg[c.id].reservas, 0);
+  return agg;
+}}
+function renderCanais(from, to, pFrom, pTo) {{
+  _canalPer = [from, to, pFrom, pTo];
   const met = _canalMetrica;
+  const cur = _aggCanais(from, to), ant = _aggCanais(pFrom, pTo);
+  const lista = CANAIS_VG.filter(c => c.id !== 'outros' || cur.outros.reservas || ant.outros.reservas);
+  const soma = (agg, k) => lista.reduce((s, c) => s + agg[c.id][k], 0);
+  const tCur = soma(cur, met), tAnt = soma(ant, met);
+  const fmt = v => met === 'receita' ? fBRL(v) : fN(v);
   const pct = (v, t) => t ? (v / t * 100).toFixed(1).replace('.', ',') + '%' : '—';
+  const fd = d => d ? d.slice(8,10) + '/' + d.slice(5,7) + '/' + d.slice(0,4) : '';
+  const delta = (a, b) => {{
+    if (!b) return a ? '<span style="color:var(--sub)">novo</span>' : '—';
+    const d = (a / b - 1) * 100;
+    const cor = d > 0.05 ? 'var(--green)' : d < -0.05 ? 'var(--red)' : 'var(--sub)';
+    return `<span style="color:${{cor}}">${{d > 0 ? '▲ +' : d < 0 ? '▼ ' : ''}}${{d.toFixed(1).replace('.', ',')}}%</span>`;
+  }};
+  const tk = a => a.reservas ? fBRL(a.receita / a.reservas) : '—';
   document.querySelectorAll('.vg-canal-met').forEach(b => b.classList.toggle('on', b.dataset.met === met));
-  setText('vg-canais-total', met === 'receita' ? fBRL(totRec) : fN(totRes));
-  setText('vg-canais-total-lbl', met === 'receita' ? 'receita total' : 'reservas confirmadas');
+  const lbl = met === 'receita' ? 'receita total' : 'reservas confirmadas';
+  setText('vg-canais-per', fd(from) + ' a ' + fd(to));
+  setText('vg-canais-perAnt', pFrom ? fd(pFrom) + ' a ' + fd(pTo) : 'sem período de comparação');
+  setText('vg-canais-total', fmt(tCur)); setText('vg-canais-total-lbl', lbl);
+  setText('vg-canais-totalAnt', fmt(tAnt)); setText('vg-canais-total-lblAnt', lbl);
   const body = document.getElementById('vg-canais-body');
   if (body) {{
-    body.innerHTML = lista.map(c => {{
-      const a = agg[c.id];
-      return `<tr><td><span class="vg-canal-sw" style="background:${{c.cor}}"></span>${{c.nome}}</td>`
-        + `<td class="r">${{fBRL(a.receita)}}</td><td class="r">${{pct(a.receita, totRec)}}</td>`
-        + `<td class="r">${{fN(a.reservas)}}</td><td class="r">${{pct(a.reservas, totRes)}}</td>`
-        + `<td class="r">${{a.reservas ? fBRL(a.receita / a.reservas) : '—'}}</td></tr>`;
-    }}).join('') + `<tr class="tot"><td>Total</td><td class="r">${{fBRL(totRec)}}</td><td class="r">100%</td>`
-      + `<td class="r">${{fN(totRes)}}</td><td class="r">100%</td><td class="r">${{totRes ? fBRL(totRec / totRes) : '—'}}</td></tr>`;
+    const tot = (agg) => ({{ receita: soma(agg, 'receita'), reservas: soma(agg, 'reservas') }});
+    const linha = (nome, a, b, cls) => `<tr${{cls ? ' class="' + cls + '"' : ''}}><td>${{nome}}</td>`
+      + `<td class="r">${{fmt(a[met])}}</td><td class="r">${{pct(a[met], tCur)}}</td>`
+      + `<td class="r">${{fmt(b[met])}}</td><td class="r">${{pct(b[met], tAnt)}}</td>`
+      + `<td class="r">${{delta(a[met], b[met])}}</td><td class="r">${{tk(a)}}</td><td class="r">${{tk(b)}}</td></tr>`;
+    body.innerHTML = lista.map(c => linha(`<span class="vg-canal-sw" style="background:${{c.cor}}"></span>${{c.nome}}`, cur[c.id], ant[c.id])).join('')
+      + linha('Total', tot(cur), tot(ant), 'tot');
   }}
-  const tot = met === 'receita' ? totRec : totRes;
-  makeChart('chartCanais', {{
+  const rosca = (id, agg, t) => makeChart(id, {{
     type: 'doughnut',
     data: {{
       labels: lista.map(c => c.nome),
@@ -2481,13 +2513,12 @@ function renderCanais(from, to) {{
       responsive: true, maintainAspectRatio: false, cutout: '68%',
       plugins: {{
         legend: {{ display: false }},
-        tooltip: {{ callbacks: {{ label: ctx => {{
-          const v = ctx.parsed;
-          return ` ${{met === 'receita' ? fBRL(v) : fN(v) + ' reservas'}} (${{pct(v, tot)}})`;
-        }} }} }}
+        tooltip: {{ callbacks: {{ label: ctx => ` ${{ctx.label}}: ${{met === 'receita' ? fBRL(ctx.parsed) : fN(ctx.parsed) + ' reservas'}} (${{pct(ctx.parsed, t)}})` }} }}
       }}
     }}
   }});
+  rosca('chartCanais', cur, tCur);
+  rosca('chartCanaisAnt', ant, tAnt);
 }}
 
 // ─── Valores recebidos por meio de pagamento (gateways do Rezdy) ─────────────
@@ -2741,7 +2772,7 @@ function applyDateRange(from, to, prev, fulfilTo) {{
     setText('vg-tk-' + id + '-sub', cur.n + ' reserva' + (cur.n === 1 ? '' : 's') + (ant.n ? ' · antes: ' + fBRL(ant.t) : ''));
   }});
 
-  renderCanais(from, to);
+  renderCanais(from, to, pFrom, pTo);
   renderPagamentos(from, to);
 
   // ── Update Funil ──
