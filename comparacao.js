@@ -202,6 +202,21 @@
   const tabela = (titulo, linhas, nota = '', inteiro = false) => `<div class="cmp-tb"><div class="cmp-tt">${titulo}</div><div class="cmp-sc"><table>
     <thead><tr><th></th><th class="r"><span class="cmp-tag a">A</span> ${datasDe(S.aplicado && S.aplicado.A, inteiro)}</th><th class="r"><span class="cmp-tag b">B</span> ${datasDe(S.aplicado && S.aplicado.B, inteiro)}</th><th class="r">Variação (B vs A)</th></tr></thead><tbody>${linhas}</tbody></table></div>${nota ? `<div class="cmp-nt">${nota}</div>` : ''}</div>`;
 
+  // Extras: uma linha por item, com quantidade e receita lado a lado
+  function tabelaExtras(a, b, exs) {
+    const {A, B} = S.aplicado, soma = (r, k) => exs.reduce((s, e) => s + (r.extras[e]?.[k] || 0), 0);
+    const trio = (x, y, fmt, pp = false, sep = '') => `<td class="r${sep}">${x == null ? '—' : fmt(x)}</td><td class="r">${y == null ? '—' : fmt(y)}</td><td class="r">${variacao(x, y, fmt, 1, pp)}</td>`;
+    const lin = (rot, qa, qb, ra, rb) => `<tr><td>${rot}</td>${trio(qa, qb, x => num(x))}${trio(ra, rb, brl0, false, ' cmp-sep')}</tr>`;
+    const cab = sep => `<th class="r${sep}"><span class="cmp-tag a">A</span></th><th class="r"><span class="cmp-tag b">B</span></th><th class="r">Variação</th>`;
+    const taxa = r => r.bookings ? r.comExtra / r.bookings * 100 : null;
+    return `<div class="cmp-tb"><div class="cmp-tt">Extras vendidos <span class="cmp-meta">· <span class="cmp-tag a">A</span> ${datasDe(A)} · <span class="cmp-tag b">B</span> ${datasDe(B)}</span></div><div class="cmp-sc"><table>
+      <thead><tr><th rowspan="2">Extra</th><th colspan="3" style="text-align:center">Quantidade</th><th colspan="3" class="cmp-sep" style="text-align:center">Receita</th></tr><tr>${cab('')}${cab(' cmp-sep')}</tr></thead>
+      <tbody>${exs.map(e => lin(esc(e), a.extras[e]?.qtd || 0, b.extras[e]?.qtd || 0, a.extras[e]?.receita || 0, b.extras[e]?.receita || 0)).join('')}
+      ${lin('<b>Total de extras</b>', soma(a, 'qtd'), soma(b, 'qtd'), soma(a, 'receita'), soma(b, 'receita'))}
+      <tr><td>Reservas com algum extra (%)</td>${trio(taxa(a), taxa(b), x => pct(x), true)}<td colspan="3" class="cmp-sep"></td></tr></tbody></table></div>
+      <div class="cmp-nt">Receita de extras = preço informado no Rezdy (inclui extras depois cobertos por cortesia).</div></div>`;
+  }
+
   function renderResultado() {
     const box = document.getElementById('cmp-res');
     if (S.modo !== 'personalizada' || !S.aplicado) { box.innerHTML = ''; return; }
@@ -271,12 +286,7 @@
       </div>
 
       <div class="cmp-sec"><div class="cmp-st">Receita adicional</div>
-        ${tabela('Extras vendidos', exs.map(e =>
-          linha(`${esc(e)} · quantidade`, a.extras[e]?.qtd || 0, b.extras[e]?.qtd || 0, x => num(x)) +
-          linha(`${esc(e)} · receita`, a.extras[e]?.receita || 0, b.extras[e]?.receita || 0, brl0)).join('') +
-          linha('Reservas com algum extra', a.bookings ? a.comExtra / a.bookings * 100 : null, b.bookings ? b.comExtra / b.bookings * 100 : null, x => pct(x), 1, true) +
-          linha('Receita total de extras', exs.reduce((s, e) => s + (a.extras[e]?.receita || 0), 0), exs.reduce((s, e) => s + (b.extras[e]?.receita || 0), 0), brl0),
-          'Receita de extras = preço informado no Rezdy (inclui extras depois cobertos por cortesia).')}
+        ${tabelaExtras(a, b, exs)}
         ${tabela('Com e sem Free of Charge (FOC)',
           linha('Receita bruta (com FOC)', a.bruta, b.bruta, brl0) +
           linha('Cortesias (FOC)', a.foc, b.foc, brl0, -1) +
@@ -436,6 +446,7 @@
       .cmp-tb th{font-size:.68rem;color:var(--sub);letter-spacing:.02em;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
       .cmp-tb td{padding:6px 8px;border-bottom:1px solid rgba(51,65,85,.5);font-variant-numeric:tabular-nums;white-space:nowrap}
       .cmp-tb .r{text-align:right} .cmp-tb .cmp-d{margin:0}
+      .cmp-tb .cmp-sep{border-left:1px solid var(--border)}
       .cmp-nt{font-size:.7rem;color:var(--sub);margin-top:6px;line-height:1.5}
       .cmp-ins{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.85rem;line-height:1.5}
       .cmp-av{font-size:.75rem;color:var(--amber);margin-bottom:12px}
