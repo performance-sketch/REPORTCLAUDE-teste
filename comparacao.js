@@ -205,7 +205,7 @@
   function renderResultado() {
     const box = document.getElementById('cmp-res');
     if (S.modo !== 'personalizada' || !S.aplicado) { box.innerHTML = ''; return; }
-    // Voos (r.voos, hoje sem card na tela): no modo proporcional seguem a parcial (mesmos dias); no absoluto, o período inteiro com os agendados
+    // Fulfilments: no modo proporcional seguem a parcial (mesmos dias); no absoluto, o período inteiro com os agendados
     const ef = S.aplicado, vInt = !S.prop;
     const a = calcular(ef.A.ini, ef.A.fimEf, vInt ? ef.A.fim : ef.A.fimEf), b = calcular(ef.B.ini, ef.B.fimEf, vInt ? ef.B.fim : ef.B.fimEf);
     const shareRec = (r, c) => r.bruta ? r.canal[c].receita / r.bruta * 100 : null;
@@ -215,7 +215,10 @@
     const gTot = r => Object.values(r.gateway).reduce((s, x) => s + x, 0);
     const gws = [...new Set([...Object.keys(a.gateway), ...Object.keys(b.gateway)])].sort((x, y) => (b.gateway[y] || 0) - (b.gateway[x] || 0));
     const exs = [...new Set([...Object.keys(a.extras), ...Object.keys(b.extras)])];
+    const mix = [...new Set([...Object.keys(a.voos.mix), ...Object.keys(b.voos.mix)])].sort((x, y) => (b.voos.mix[y] || 0) - (b.voos.mix[x] || 0));
+    const totVoos = r => r.voos.realizados + r.voos.agendados;
     const metaIni = (typeof META_DATA !== 'undefined' && META_DATA.diario && META_DATA.diario[0]) ? META_DATA.diario[0].data : null;
+    const fulfilIncompleto = [ef.A, ef.B].some(p => p.ini < '2025-03-01');
     box.innerHTML = `
       <div class="cmp-sec"><div class="cmp-st">💡 Insights executivos</div><ul class="cmp-ins">${insights(a, b, ef).map(t => `<li>${t}</li>`).join('')}</ul></div>
 
@@ -240,6 +243,19 @@
           linha(`${CANAIS[c]} · participação na receita`, shareRec(a, c), shareRec(b, c), x => pct(x), 0, true) +
           linha(`${CANAIS[c]} · participação nos bookings`, shareBk(a, c), shareBk(b, c), x => pct(x), 0, true)).join(''),
           `Ticket médio Online × Interno — A: ${brl(tk(a, 'O'))} × ${brl(tk(a, 'I'))} · B: ${brl(tk(b, 'O'))} × ${brl(tk(b, 'I'))}. Negotiated Rate = marketplaces com tarifa negociada (GetYourGuide).`)}
+      </div>
+
+      <div class="cmp-sec"><div class="cmp-st">Fulfilments <span>· pela data do voo (Fulfilment Date) · ${vInt ? 'período inteiro, inclusive voos agendados' : `parcial · mesmos ${ef.B.dias} dias nos dois períodos`}</span></div>
+        <div class="cmp-grid">
+          ${cartao('Total de voos', totVoos(a), totVoos(b), x => num(x), 1, 'Realizados + agendados no período — compara os mesmos dias mesmo quando hoje entra em um dos períodos', vInt)}
+          ${cartao('Voos realizados', a.voos.realizados, b.voos.realizados, x => num(x), 1, 'Reservas confirmadas com voo no período e antes de hoje (os voos de hoje contam como agendados)', vInt)}
+          ${cartao('Voos agendados', a.voos.agendados, b.voos.agendados, x => num(x), 1, 'Reservas confirmadas com voo a partir de hoje até o fim do período', vInt)}
+          ${cartao('PAX voando', a.voos.pax, b.voos.pax, x => num(x), 1, '', vInt)}
+          ${cartao('PAX por booking', a.paxPorBooking, b.paxPorBooking, x => num(x, 2), 1, 'Pela data da reserva')}
+          ${cartao('Horas de voo reservadas', a.voos.minutos / 60, b.voos.minutos / 60, x => num(x, 1) + ' h', 1, 'Soma da duração de cada reserva', vInt)}
+        </div>
+        ${tabela('Mix de produtos (voos no período)', mix.map(p => linha(esc(p), a.voos.mix[p] || 0, b.voos.mix[p] || 0, x => num(x))).join('') || '<tr><td colspan="4">Sem voos no período.</td></tr>',
+          `"Voos" = reservas com voo na data (um voo compartilhado conta uma vez por reserva). Horas = soma da duração informada no Rezdy por reserva${a.voos.semDuracao + b.voos.semDuracao ? `; ${a.voos.semDuracao + b.voos.semDuracao} reservas sem duração não entram` : ''}.${fulfilIncompleto ? ' ⚠ Voos até fev/2025 podem estar incompletos: reservas feitas antes de 2025 não estão nos dados.' : ''}`, vInt)}
       </div>
 
       <div class="cmp-sec"><div class="cmp-st">Conversão e pagamentos</div>
