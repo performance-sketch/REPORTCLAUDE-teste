@@ -227,7 +227,6 @@
     const shareBk = (r, c) => r.bookings ? r.canal[c].bookings / r.bookings * 100 : null;
     const tk = (r, c) => r.canal[c].bookings ? r.canal[c].receita / r.canal[c].bookings : null;
     const ab = (r, c) => r.canal[c].pedidos ? r.canal[c].abandonos / r.canal[c].pedidos * 100 : null;
-    const gTot = r => Object.values(r.gateway).reduce((s, x) => s + x, 0);
     const gws = [...new Set([...Object.keys(a.gateway), ...Object.keys(b.gateway)])].sort((x, y) => (b.gateway[y] || 0) - (b.gateway[x] || 0));
     const exs = [...new Set([...Object.keys(a.extras), ...Object.keys(b.extras)])];
     const mix = [...new Set([...Object.keys(a.voos.mix), ...Object.keys(b.voos.mix)])].sort((x, y) => (b.voos.mix[y] || 0) - (b.voos.mix[x] || 0));
@@ -280,8 +279,7 @@
           Object.keys(CANAIS).map(c => linha(`Taxa de abandono · ${CANAIS[c]}`, ab(a, c), ab(b, c), x => pct(x), -1, true)).join(''),
           'Taxa de abandono = carrinhos abandonados ÷ todos os pedidos do canal no período.')}
         ${tabela('Valores recebidos por meio de pagamento', gws.map(g =>
-          linha(esc(GATEWAYS[g] || g), a.gateway[g] || 0, b.gateway[g] || 0, brl0) +
-          linha('↳ participação', gTot(a) ? (a.gateway[g] || 0) / gTot(a) * 100 : null, gTot(b) ? (b.gateway[g] || 0) / gTot(b) * 100 : null, x => pct(x), 0, true)).join(''),
+          linha(esc(GATEWAYS[g] || g), a.gateway[g] || 0, b.gateway[g] || 0, brl0)).join(''),
           'Gateway identificado pela descrição de cada pagamento no Rezdy (Stripe, PayPal, Rede, GetYourGuide...). Cortesias, cupons e estornos não entram aqui — veja Receita adicional.')}
       </div>
 
